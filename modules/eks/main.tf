@@ -19,9 +19,18 @@ resource "aws_eks_cluster" "eks" {
 
   depends_on = [
     aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,
+    aws_cloudwatch_log_group.eks,
   ]
-
   tags = merge(var.tags, {
     Name = "${var.name_prefix}-cluster"
   })
 }
+
+resource "aws_cloudwatch_log_group" "eks" {
+  name              = "/aws/eks/${var.cluster_name}/cluster"
+  retention_in_days = var.log_retention_days
+  tags = merge(var.tags, {
+    Name = "${var.name_prefix}-log-group"
+  })
+}
+

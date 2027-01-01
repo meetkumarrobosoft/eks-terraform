@@ -63,3 +63,8 @@ variable "instance_types" {
   description = "EC2 instance types for the node group"
   type        = list(string)
 }
+
+variable "log_retention_days" {
+  description = "Days to keep EKS control plane logs in CloudWatch"
+  type        = number
+}

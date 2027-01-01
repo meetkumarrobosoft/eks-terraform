@@ -53,3 +53,8 @@ output "node_role_arn" {
   value       = module.eks.node_role_arn
   description = "IAM role ARN used by the worker nodes"
 }
+
+output "cloudwatch_log_group_name" {
+  value       = module.eks.cloudwatch_log_group_name
+  description = "CloudWatch log group name for EKS control plane logs"
+}

@@ -58,3 +58,8 @@ variable "tags" {
   description = "Tags to apply to all resources created by this module"
   type        = map(string)
 }
+
+variable "log_retention_days" {
+  description = "Days to keep EKS control plane logs in CloudWatch"
+  type        = number
+}

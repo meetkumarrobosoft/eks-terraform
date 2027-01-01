@@ -21,4 +21,13 @@ module "eks" {
   min_size           = var.min_size
   max_size           = var.max_size
   instance_types     = var.instance_types
+  log_retention_days = var.log_retention_days
+}
+
+module "eks_addons" {
+  source       = "../../modules/eks-addons"
+  cluster_name = module.eks.cluster_name
+  name_prefix  = var.name_prefix
+  tags         = var.tags
+  depends_on   = [module.eks]
 }

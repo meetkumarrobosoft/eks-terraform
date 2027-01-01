@@ -28,3 +28,8 @@ output "node_role_arn" {
   value       = aws_iam_role.node.arn
   description = "IAM role ARN used by the worker nodes"
 }
+
+output "cloudwatch_log_group_name" {
+  value       = aws_cloudwatch_log_group.eks.name
+  description = "CloudWatch log group name for EKS control plane logs"
+}

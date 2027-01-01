@@ -13,7 +13,7 @@ resource "aws_eks_cluster" "eks" {
 
   vpc_config {
     endpoint_private_access = true
-    endpoint_public_access  = false
+    endpoint_public_access  = true
     subnet_ids              = var.private_subnet_ids
     public_access_cidrs     = var.public_access_cidrs
   }

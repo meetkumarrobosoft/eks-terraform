@@ -39,5 +39,5 @@ module "eks_controller" {
   aws_region   = var.aws_region
   name_prefix  = var.name_prefix
   tags         = var.tags
-  depends_on   = [module.eks]
+  depends_on   = [module.eks_addons]
 }

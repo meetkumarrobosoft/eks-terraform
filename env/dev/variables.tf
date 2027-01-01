@@ -9,7 +9,7 @@ variable "environment_name" {
 }
 
 variable "cluster_name" {
-  description = "The EKS Cluster name"
+  description = "Name of the EKS cluster, used for Kubernetes subnet discovery tags"
   type        = string
 }
 
@@ -18,12 +18,23 @@ variable "vpc_cidr" {
   type        = string
 }
 
-variable "tags" {
-  description = "Tags applied to all resources"
-  type        = map(string)
-}
-
 variable "name_prefix" {
   description = "Prefix used in the Name tag of every resource"
   type        = string
+}
+
+variable "cluster_version" {
+  description = "EKS Cluster Version"
+  type        = string
+}
+
+variable "enabled_cluster_log_types" {
+  description = "Control plane log types to send to CloudWatch"
+  type        = list(string)
+  default     = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
+}
+
+variable "tags" {
+  description = "Tags to apply to all resources created by this module"
+  type        = map(string)
 }

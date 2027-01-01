@@ -7,3 +7,13 @@ module "vpc" {
   cidr_block       = var.vpc_cidr
   tags             = var.tags
 }
+
+
+module "eks" {
+  source             = "../../modules/eks"
+  cluster_name       = var.cluster_name
+  cluster_version    = var.cluster_version
+  private_subnet_ids = module.vpc.private_subnet_ids
+  name_prefix        = var.name_prefix
+  tags               = var.tags
+}

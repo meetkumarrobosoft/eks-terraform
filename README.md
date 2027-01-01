@@ -18,6 +18,7 @@ modules/
   ├── eks/           # EKS cluster, node group, IAM roles
   ├── eks-addons/    # Pod Identity Agent, metrics-server
   └── eks-controllers/ # AWS Load Balancer Controller, Cluster Autoscaler
+k8s/                 # Kubernetes manifests (deployment, service, ingress, HPA)
 ```
 
 ## Usage
@@ -47,7 +48,16 @@ kubectl get nodes
 kubectl get pods -n kube-system
 ```
 
-### 4. Cleanup
+### 4. Deploy application
+
+```bash
+kubectl apply -f k8s/
+kubectl get pods
+kubectl get svc
+kubectl get ingress
+```
+
+### 5. Cleanup
 
 ```bash
 cd env/dev

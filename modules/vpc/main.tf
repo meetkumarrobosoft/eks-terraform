@@ -6,7 +6,7 @@ resource "aws_vpc" "main" {
     prevent_destroy = false
   }
   tags = merge(var.tags, {
-    Name = "${var.environment_name}-vpc"
+    Name = "${var.name_prefix}-vpc"
   })
 }
 
@@ -17,7 +17,7 @@ resource "aws_subnet" "public_subnet" {
   cidr_block              = each.value
   map_public_ip_on_launch = true
   tags = merge(var.tags, {
-    Name                                        = "${var.environment_name}-public-subnet-${each.key}"
+    Name                                        = "${var.name_prefix}-public-subnet-${each.key}"
     "kubernetes.io/role/elb"                    = 1
     "kubernetes.io/cluster/${var.cluster_name}" = "shared"
 
@@ -30,7 +30,7 @@ resource "aws_subnet" "private_subnet" {
   availability_zone = each.key
   cidr_block        = each.value
   tags = merge(var.tags, {
-    Name                                        = "${var.environment_name}-private-subnet-${each.key}"
+    Name                                        = "${var.name_prefix}-private-subnet-${each.key}"
     "kubernetes.io/role/internal-elb"           = 1
     "kubernetes.io/cluster/${var.cluster_name}" = "shared"
   })
@@ -39,14 +39,14 @@ resource "aws_subnet" "private_subnet" {
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main.id
   tags = merge(var.tags, {
-    Name = "${var.environment_name}-igw"
+    Name = "${var.name_prefix}-igw"
   })
 }
 
 resource "aws_eip" "elasticip" {
   domain = "vpc"
   tags = merge(var.tags, {
-    Name = "${var.environment_name}-eip"
+    Name = "${var.name_prefix}-eip"
   })
 }
 
@@ -55,7 +55,7 @@ resource "aws_nat_gateway" "nat" {
   subnet_id     = values(aws_subnet.public_subnet)[0].id
   depends_on    = [aws_internet_gateway.igw]
   tags = merge(var.tags, {
-    Name = "${var.environment_name}-nat"
+    Name = "${var.name_prefix}-nat"
   })
 }
 
@@ -67,7 +67,7 @@ resource "aws_route_table" "public_rt" {
     gateway_id = aws_internet_gateway.igw.id
   }
   tags = merge(var.tags, {
-    Name = "${var.environment_name}-public-route-table"
+    Name = "${var.name_prefix}-public-route-table"
   })
 }
 
@@ -85,7 +85,7 @@ resource "aws_route_table" "private_rt" {
     nat_gateway_id = aws_nat_gateway.nat.id
   }
   tags = merge(var.tags, {
-    Name = "${var.environment_name}-private-route-table"
+    Name = "${var.name_prefix}-private-route-table"
   })
 }
 

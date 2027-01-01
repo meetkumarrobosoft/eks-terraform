@@ -34,3 +34,8 @@ variable "cluster_name" {
   description = "Name of the EKS cluster, used for Kubernetes subnet discovery tags"
   type        = string
 }
+
+variable "name_prefix" {
+  description = "Prefix used in the Name tag of every resource"
+  type        = string
+}

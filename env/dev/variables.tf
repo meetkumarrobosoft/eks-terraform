@@ -38,3 +38,28 @@ variable "tags" {
   description = "Tags to apply to all resources created by this module"
   type        = map(string)
 }
+
+variable "node_group" {
+  description = "Name of the EKS Node Group"
+  type        = string
+}
+
+variable "desired_size" {
+  description = "Desired number of nodes"
+  type        = number
+}
+
+variable "min_size" {
+  description = "Minimum number of nodes"
+  type        = number
+}
+
+variable "max_size" {
+  description = "Maximum number of nodes"
+  type        = number
+}
+
+variable "instance_types" {
+  description = "EC2 instance types for the node group"
+  type        = list(string)
+}

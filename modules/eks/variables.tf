@@ -19,6 +19,36 @@ variable "enabled_cluster_log_types" {
   default     = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
 }
 
+variable "node_group" {
+  description = "Name of the EKS Node Group"
+  type        = string
+}
+
+variable "instance_types" {
+  description = "EC2 instance types for the node group"
+  type        = list(string)
+}
+
+variable "desired_size" {
+  description = "Desired Size of nodes"
+  type        = number
+
+  validation {
+    condition     = var.min_size <= var.desired_size && var.desired_size <= var.max_size
+    error_message = "Require min_size <= desired_size <= max_size."
+  }
+}
+
+variable "min_size" {
+  description = "Min Size of nodes"
+  type        = number
+}
+
+variable "max_size" {
+  description = "Max Size of nodes"
+  type        = number
+}
+
 variable "name_prefix" {
   description = "Prefix used in the Name tag of every resource"
   type        = string

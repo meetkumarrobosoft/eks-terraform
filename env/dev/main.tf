@@ -16,4 +16,9 @@ module "eks" {
   private_subnet_ids = module.vpc.private_subnet_ids
   name_prefix        = var.name_prefix
   tags               = var.tags
+  node_group         = var.node_group
+  desired_size       = var.desired_size
+  min_size           = var.min_size
+  max_size           = var.max_size
+  instance_types     = var.instance_types
 }

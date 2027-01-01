@@ -38,3 +38,18 @@ output "cluster_certificate_authority_data" {
   value       = module.eks.cluster_certificate_authority_data
   sensitive   = true
 }
+
+output "cluster_role_arn" {
+  value       = module.eks.cluster_role_arn
+  description = "IAM role ARN used by the cluster"
+}
+
+output "node_group_name" {
+  value       = module.eks.node_group_name
+  description = "EKS Node Group Name"
+}
+
+output "node_role_arn" {
+  value       = module.eks.node_role_arn
+  description = "IAM role ARN used by the worker nodes"
+}

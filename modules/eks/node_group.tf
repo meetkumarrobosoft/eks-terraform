@@ -25,6 +25,8 @@ resource "aws_eks_node_group" "node_group" {
   ]
 
   tags = merge(var.tags, {
-    Name = "${var.name_prefix}-node-group"
+    Name                                            = "${var.name_prefix}-node-group"
+    "k8s.io/cluster-autoscaler/enabled"             = "true"
+    "k8s.io/cluster-autoscaler/${var.cluster_name}" = "owned"
   })
 }

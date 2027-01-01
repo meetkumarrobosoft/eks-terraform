@@ -9,7 +9,12 @@ variable "cluster_version" {
 }
 
 variable "private_subnet_ids" {
-  description = "Private Subnet IDs"
+  description = "IDs of the private subnets where worker nodes and the cluster ENIs are placed"
+  type        = list(string)
+}
+
+variable "public_access_cidrs" {
+  description = "CIDR blocks allowed to reach the public EKS API endpoint (for example your IP as x.x.x.x/32). Use a narrow range, not 0.0.0.0/0"
   type        = list(string)
 }
 
@@ -60,6 +65,6 @@ variable "tags" {
 }
 
 variable "log_retention_days" {
-  description = "Days to keep EKS control plane logs in CloudWatch"
+  description = "Retention in days for the EKS control plane CloudWatch log group (for example 14)"
   type        = number
 }

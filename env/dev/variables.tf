@@ -68,3 +68,8 @@ variable "log_retention_days" {
   description = "Days to keep EKS control plane logs in CloudWatch"
   type        = number
 }
+
+variable "public_access_cidrs" {
+  description = "CIDR blocks allowed to reach the public EKS API endpoint"
+  type        = list(string)
+}
